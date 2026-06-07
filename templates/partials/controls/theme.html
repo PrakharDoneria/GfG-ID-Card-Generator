@@ -1,0 +1,63 @@
+<!-- Step 2: Theme & Color -->
+<div class="accordion-item">
+  <button class="accordion-trigger open" data-target="acc-theme" aria-expanded="true">
+    <span class="accordion-step">2</span>
+    <span class="accordion-title">Theme & Color</span>
+    <i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="accordion-body open" id="acc-theme">
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Card Theme</span>
+      <div class="theme-grid" role="radiogroup" aria-label="Card theme">
+        <button class="theme-btn active" data-theme="gfg"
+          style="background:linear-gradient(135deg,#2F8D46,#5AD67E);" aria-pressed="true">
+          ⬡ GfG
+        </button>
+        <button class="theme-btn" data-theme="cyberpunk"
+          style="background:linear-gradient(135deg,#FF00D4,#7B00FF);" aria-pressed="false">
+          ⚡ Cyber
+        </button>
+        <button class="theme-btn" data-theme="midnight"
+          style="background:linear-gradient(135deg,#0077B6,#48CAE4);" aria-pressed="false">
+          🌊 Night
+        </button>
+        <button class="theme-btn" data-theme="obsidian"
+          style="background:linear-gradient(135deg,#434343,#8E9EAB);" aria-pressed="false">
+          🪨 Stone
+        </button>
+        <button class="theme-btn" data-theme="sunset"
+          style="background:linear-gradient(135deg,#FF9100,#FF2D00);" aria-pressed="false">
+          🔥 Fire
+        </button>
+        <button class="theme-btn" data-theme="gold"
+          style="background:linear-gradient(135deg,#D4AF37,#FFF0A0);" aria-pressed="false">
+          ✨ Gold
+        </button>
+      </div>
+    </div>
+
+    <!-- Custom Accent Color -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Custom Accent</span>
+      <div class="color-row">
+        <input type="color" id="accent-color" class="color-swatch" value="#2F8D46"
+          aria-label="Pick custom accent color">
+        <input type="text" id="accent-hex" class="ctrl-input" value="#2F8D46"
+          maxlength="7" placeholder="#2F8D46" aria-label="Hex color value"
+          style="font-family:var(--f-mono); font-size:12px;">
+        <button class="btn btn-outline btn-sm" id="reset-accent" title="Reset to theme default" aria-label="Reset accent">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ribbon Text -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="ribbon-text">Corner Ribbon Label</label>
+      <input type="text" id="ribbon-text" class="ctrl-input" value="VERIFIED"
+        maxlength="12" placeholder="VERIFIED, Expert, Pro..." aria-label="Ribbon badge text">
+    </div>
+
+  </div>
+</div>

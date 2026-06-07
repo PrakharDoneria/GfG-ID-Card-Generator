@@ -1,0 +1,132 @@
+/* ============================================================
+   BASE.CSS — GfG Design System Tokens + Global Reset
+   DevCard Pro v3
+   ============================================================ */
+
+/* Google Fonts — Nunito is GfG's primary font */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Fira+Code:wght@400;500&family=Roboto+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@400;700;900&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap');
+
+/* ── GfG Brand Palette ── */
+:root {
+  /* GfG Greens */
+  --gfg-50:    #F0FFF4;
+  --gfg-100:   #C6F6D5;
+  --gfg-400:   #48BB78;
+  --gfg-500:   #2F8D46;
+  --gfg-600:   #276840;
+  --gfg-700:   #1E6B32;
+
+  /* GfG Orange (secondary) */
+  --orange:    #EB6714;
+  --orange-lt: #F97316;
+
+  /* Dark Theme Surfaces */
+  --bg-base:   #0F0F0F;
+  --bg-nav:    #111111;
+  --bg-side:   #141414;
+  --bg-card:   #1A1A1A;
+  --bg-raised: #222222;
+  --bg-input:  #1E1E1E;
+
+  /* Borders */
+  --b-faint:   rgba(255,255,255,0.04);
+  --b-subtle:  rgba(255,255,255,0.08);
+  --b-mid:     rgba(255,255,255,0.13);
+  --b-green:   rgba(47,141,70,0.25);
+  --b-green-d: rgba(47,141,70,0.5);
+
+  /* Text */
+  --t-primary:   #F0F0F0;
+  --t-secondary: #A0A0A0;
+  --t-muted:     #5A5A5A;
+  --t-green:     #3CB95A;
+  --t-orange:    #F97316;
+
+  /* Accent */
+  --accent:      #2F8D46;
+  --accent-lt:   #3CB95A;
+  --accent-glow: rgba(47,141,70,0.3);
+
+  /* Typography */
+  --f-ui:    'Nunito', 'Inter', sans-serif;
+  --f-head:  'Space Grotesk', sans-serif;
+  --f-mono:  'JetBrains Mono', monospace;
+  --f-code:  'Space Grotesk', sans-serif;
+
+  /* Layout */
+  --nav-h:    56px;
+  --side-w:   290px;
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --radius-xl:24px;
+
+  /* Card defaults (theme-overridden) */
+  --card-glow-rgb: 47, 141, 70;
+  --theme-grad-1:  #2F8D46;
+  --theme-grad-2:  #3CB95A;
+  --theme-glow:    #3CB95A;
+  --glow-int:      0.55;
+  --glass-op:      0.05;
+  --card-font:     var(--f-ui);
+  --card-radius:   20px;
+
+  /* Transitions */
+  --t-fast:   0.15s ease;
+  --t-norm:   0.28s ease;
+  --t-slow:   0.45s ease;
+
+  /* Shadows */
+  --sh-card:  0 20px 50px rgba(0,0,0,0.55);
+  --sh-panel: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+
+body {
+  background: var(--bg-base);
+  color: var(--t-primary);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gfg-500); color: #fff; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-side); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gfg-700); }
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ── Fix CSS warnings from linter ── */
+/* background-clip compatibility */
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* appearance compatibility */
+input[type="range"], select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* line-clamp compatibility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-clamp: 2;
+}

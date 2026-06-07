@@ -1,0 +1,130 @@
+/* ============================================================
+   RESPONSIVE.CSS — Breakpoints for all screen sizes
+   DevCard Pro v3
+   ============================================================ */
+
+/* ── Large Desktop (>1280px) ── */
+@media (min-width: 1281px) {
+  :root { --side-w: 310px; }
+  .dev-card { width: 360px; }
+}
+
+/* ── Standard Desktop (1025–1280px) ── */
+@media (max-width: 1280px) {
+  :root { --side-w: 280px; }
+}
+
+/* ── Tablet Landscape (769–1024px) ── */
+@media (max-width: 1024px) {
+  :root { --side-w: 260px; }
+  .nav-links { display: none; }
+  .nav-badge { display: none; }
+}
+
+/* ── Tablet Portrait / Breakpoint for sidebar collapse (577–768px) ── */
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 50px;
+    --side-w: 100%;
+  }
+
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  #sidebar-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    max-height: 45vh;
+    border-right: none;
+    border-bottom: 1px solid var(--b-subtle);
+  }
+
+  .app-main {
+    flex: none;
+    min-height: 60vh;
+  }
+
+  .app-main::before { background-size: 22px 22px; }
+
+  .preview-area {
+    padding: 16px;
+    min-height: 55vh;
+  }
+
+  .preview-toolbar { top: 8px; right: 8px; }
+
+  .dev-card { width: 300px; }
+
+  .export-bar { padding: 10px 14px; gap: 6px; }
+
+  .theme-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Mobile (431–576px) ── */
+@media (max-width: 576px) {
+  .app-nav { padding: 0 14px; gap: 10px; }
+
+  .nav-logo img { height: 20px; }
+  .nav-product  { font-size: 13px; }
+
+  .app-sidebar { max-height: 40vh; }
+
+  .sidebar-scroll { padding-bottom: 20px; }
+
+  .dev-card { width: 280px; padding: 16px; gap: 12px; }
+
+  .card-name  { font-size: 14px; }
+  .card-title { font-size: 10px; }
+
+  .card-avatar-wrap { width: 58px; height: 58px; }
+
+  .ring-wrap { width: 86px; height: 86px; }
+  .ring-num  { font-size: 15px; }
+
+  .card-metrics { gap: 5px; }
+  .metric-val   { font-size: 13px; }
+
+  .card-ribbon { width: 60px; height: 60px; }
+  .card-ribbon span { font-size: 7px; width: 84px; top: 14px; right: -22px; }
+
+  .export-bar { flex-wrap: wrap; }
+
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .handle-field { flex-direction: column; }
+}
+
+/* ── Small Mobile (<430px) ── */
+@media (max-width: 430px) {
+  .dev-card { width: 260px; padding: 14px; gap: 10px; }
+
+  .card-stats { flex-direction: column; gap: 10px; }
+  .ring-wrap  { width: 80px; height: 80px; }
+
+  .diff-grid { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .diff-row  { flex-basis: calc(50% - 3px); }
+
+  .card-metrics { flex-wrap: wrap; }
+  .metric-box { min-width: calc(50% - 4px); }
+}
+
+/* ── Sidebar collapsed on mobile toggle ── */
+.app-sidebar.collapsed { max-height: var(--nav-h) !important; }
+.app-sidebar.collapsed .sidebar-scroll { display: none; }
+
+/* ── Print ── */
+@media print {
+  .app-nav, .app-sidebar, .export-bar, .app-footer { display: none !important; }
+  .app-shell { display: block; height: auto; }
+  .app-main::before { display: none; }
+  .preview-area { padding: 0; min-height: auto; }
+  .dev-card { max-width: 380px; margin: 0 auto; box-shadow: none; }
+}

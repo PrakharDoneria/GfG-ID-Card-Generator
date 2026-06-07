@@ -1,0 +1,45 @@
+<main class="app-main" role="main">
+
+  <!-- Toolbar: zoom + view controls -->
+  <div class="preview-toolbar" role="toolbar" aria-label="Preview controls">
+    <span class="preview-tag" aria-hidden="true">LIVE PREVIEW</span>
+    <button class="toolbar-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out">
+      <i class="fa-solid fa-minus" aria-hidden="true"></i>
+    </button>
+    <button class="toolbar-btn" id="zoom-reset" title="Reset zoom" aria-label="Reset zoom">
+      <i class="fa-solid fa-expand" aria-hidden="true"></i>
+    </button>
+    <button class="toolbar-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Card scene with 3D perspective for tilt effect -->
+  <div class="preview-area">
+    <div class="card-scene" id="card-scene" aria-label="Interactive card preview — hover or touch to see 3D effect">
+      {% include "partials/card.html" %}
+    </div>
+    <p style="font-size:10.5px; color:var(--t-muted); margin-top:16px; text-align:center;">
+      <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
+      Hover or touch the card to see the 3D tilt effect
+    </p>
+  </div>
+
+  <!-- Export bar at bottom -->
+  <div class="export-bar" role="group" aria-label="Quick export options">
+    <span class="export-bar-label">Export:</span>
+    <button class="export-pill primary" id="dl-png-bar" aria-label="Download PNG">
+      <i class="fa-solid fa-image" aria-hidden="true"></i> PNG
+    </button>
+    <button class="export-pill" id="dl-html-bar" aria-label="Download HTML">
+      <i class="fa-brands fa-html5" aria-hidden="true"></i> HTML
+    </button>
+    <button class="export-pill" id="copy-svg-bar" aria-label="Copy SVG badge">
+      <i class="fa-solid fa-code" aria-hidden="true"></i> SVG
+    </button>
+    <button class="export-pill" id="copy-link-bar" aria-label="Copy GfG profile link">
+      <i class="fa-solid fa-link" aria-hidden="true"></i> Link
+    </button>
+  </div>
+
+</main>

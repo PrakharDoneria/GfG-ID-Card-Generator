@@ -1,0 +1,34 @@
+<nav class="app-nav" role="navigation" aria-label="Main navigation">
+  <!-- Brand -->
+  <a class="nav-logo" href="/" aria-label="DevCard Pro Home">
+    <img src="{{ url_for('static', filename='images/gfg-logo.svg') }}" alt="GeeksforGeeks" width="110" height="26">
+  </a>
+
+  <div class="nav-divider" aria-hidden="true"></div>
+
+  <span class="nav-product">
+    DevCard <span class="product-tag">PRO</span>
+  </span>
+
+  <div class="nav-spacer"></div>
+
+  <!-- Links -->
+  <div class="nav-links" role="menubar">
+    <a class="nav-link active" href="/" role="menuitem">
+      <i class="fa-solid fa-id-card" aria-hidden="true"></i> Generator
+    </a>
+    <a class="nav-link" href="https://www.geeksforgeeks.org" target="_blank" rel="noopener" role="menuitem">
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> GfG
+    </a>
+  </div>
+
+  <!-- Version badge -->
+  <div class="nav-badge" aria-label="Application version 3.0">
+    <i class="fa-solid fa-circle-dot" aria-hidden="true"></i> v3.0
+  </div>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="btn btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar" style="display:none;">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+</nav>

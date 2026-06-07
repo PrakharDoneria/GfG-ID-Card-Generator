@@ -1,0 +1,37 @@
+<!-- Step 6: Export -->
+<div class="accordion-item">
+  <button class="accordion-trigger" data-target="acc-export" aria-expanded="false">
+    <span class="accordion-step">6</span>
+    <span class="accordion-title">Export & Share</span>
+    <i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="accordion-body" id="acc-export">
+
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-primary" id="dl-png" style="width:100%;" aria-label="Download card as high-resolution PNG">
+        <i class="fa-solid fa-image" aria-hidden="true"></i>
+        Download PNG (3×)
+      </button>
+
+      <button class="btn btn-outline" id="dl-html" style="width:100%;" aria-label="Download card as standalone HTML file">
+        <i class="fa-brands fa-html5" aria-hidden="true"></i>
+        Download HTML
+      </button>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost btn-sm" id="copy-svg" style="flex:1;" aria-label="Copy SVG badge code to clipboard">
+          <i class="fa-solid fa-code" aria-hidden="true"></i> SVG Badge
+        </button>
+        <button class="btn btn-ghost btn-sm" id="copy-link" style="flex:1;" aria-label="Copy GfG profile link to clipboard">
+          <i class="fa-solid fa-link" aria-hidden="true"></i> Copy Link
+        </button>
+      </div>
+    </div>
+
+    <p style="font-size:10px; color:var(--t-muted); margin-top:10px; line-height:1.5;">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      PNG exports at 3× resolution. HTML is fully self-contained.
+    </p>
+
+  </div>
+</div>

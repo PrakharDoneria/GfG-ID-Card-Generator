@@ -1,0 +1,470 @@
+/* ============================================================
+   CARD.CSS — Developer ID Card, Ribbon, 6 Themes, 3D Tilt
+   DevCard Pro v3
+   ============================================================ */
+
+/* ── Card Shell ── */
+.dev-card {
+  width: 340px;
+  background: rgba(10, 14, 10, calc(0.92 - var(--glass-op, 0.05)));
+  border: 1px solid rgba(var(--card-glow-rgb, 47,141,70), 0.18);
+  border-radius: var(--card-radius, 20px);
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 0 calc(var(--glow-int, 0.55) * 60px) rgba(var(--card-glow-rgb, 47,141,70), 0.25),
+    var(--sh-card);
+  overflow: hidden;
+  font-family: var(--card-font, 'Nunito', sans-serif);
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* No transition here – tilt.js handles this with smoother JS easing */
+}
+
+/* Solid background override during canvas exports to prevent transparent dimming */
+.dev-card.is-exporting {
+  background: #0A0E0A !important;
+}
+
+/* ── Top gradient accent bar ── */
+.dev-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-grad-1), var(--theme-grad-2));
+  z-index: 5;
+}
+
+/* ── Shine overlay (moves with mouse) ── */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 55%);
+}
+
+.dev-card:hover .card-shine { opacity: 1; }
+
+/* ── RIBBON ── */
+.card-ribbon {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.card-ribbon::before,
+.card-ribbon::after {
+  content: '';
+  position: absolute;
+  border: 3px solid transparent;
+}
+
+.card-ribbon span {
+  position: absolute;
+  display: block;
+  width: 96px;
+  padding: 5px 0;
+  background: linear-gradient(135deg, var(--theme-grad-1), var(--theme-grad-2));
+  box-shadow: 0 2px 8px rgba(var(--card-glow-rgb, 47,141,70), 0.5);
+  color: #fff;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: none;
+  top: 16px;
+  right: -26px;
+  transform: rotate(45deg);
+  font-family: var(--f-mono, monospace);
+}
+
+/* ── Card Themes ── */
+.theme-gfg {
+  --card-glow-rgb: 47,141,70;
+  --theme-grad-1:  #2F8D46;
+  --theme-grad-2:  #5AD67E;
+  --theme-glow:    #3CB95A;
+}
+
+.theme-cyberpunk {
+  --card-glow-rgb: 200,0,200;
+  --theme-grad-1:  #FF00D4;
+  --theme-grad-2:  #7B00FF;
+  --theme-glow:    #FF00D4;
+  border-color: rgba(200,0,200,0.22);
+}
+
+.theme-midnight {
+  --card-glow-rgb: 0,180,216;
+  --theme-grad-1:  #0077B6;
+  --theme-grad-2:  #48CAE4;
+  --theme-glow:    #00B4D8;
+  border-color: rgba(0,180,216,0.22);
+}
+
+.theme-obsidian {
+  --card-glow-rgb: 180,190,200;
+  --theme-grad-1:  #8E9EAB;
+  --theme-grad-2:  #EEF2F3;
+  --theme-glow:    #CBD5DC;
+  border-color: rgba(180,190,200,0.2);
+}
+
+.theme-sunset {
+  --card-glow-rgb: 255,80,0;
+  --theme-grad-1:  #FF9100;
+  --theme-grad-2:  #FF2D00;
+  --theme-glow:    #FF5000;
+  border-color: rgba(255,80,0,0.22);
+}
+
+.theme-gold {
+  --card-glow-rgb: 212,175,55;
+  --theme-grad-1:  #D4AF37;
+  --theme-grad-2:  #FFF0A0;
+  --theme-glow:    #F5C842;
+  border-color: rgba(212,175,55,0.22);
+}
+
+/* ── Badge Row ── */
+.card-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-gfg-mark {
+  font-family: var(--f-code, 'Orbitron', monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--theme-glow);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+}
+
+.card-uid {
+  font-family: var(--f-mono, monospace);
+  font-size: 9px;
+  color: var(--t-muted);
+  letter-spacing: 0.8px;
+}
+
+/* ── Profile Section ── */
+.card-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-avatar-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.card-avatar-border {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(var(--theme-grad-1), var(--theme-grad-2), var(--theme-grad-1));
+  z-index: 0;
+  animation: rotateBorder 4s linear infinite;
+}
+
+@keyframes rotateBorder {
+  to { transform: rotate(360deg); }
+}
+
+.card-avatar-bg {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #0a0e0a;
+  z-index: 1;
+}
+
+.card-avatar {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 2;
+  background: #1a221a;
+  display: block;
+}
+
+/* Avatar shape variants */
+.dev-card.av-round .card-avatar-border,
+.dev-card.av-round .card-avatar-bg,
+.dev-card.av-round .card-avatar { border-radius: 28%; }
+
+.dev-card.av-sq .card-avatar-border,
+.dev-card.av-sq .card-avatar-bg,
+.dev-card.av-sq .card-avatar { border-radius: 10px; }
+
+.card-info { flex: 1; min-width: 0; }
+
+.card-name {
+  font-family: var(--f-head, 'Space Grotesk', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t-primary, #F0F0F0);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.card-title {
+  font-size: 11px;
+  color: var(--t-secondary, #A0A0A0);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-clamp: 2;
+}
+
+.card-handle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-family: var(--f-mono, monospace);
+  font-size: 9.5px;
+  color: var(--theme-glow);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ── Stats Ring + Grid ── */
+.card-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.ring-wrap {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring { transform: rotate(-90deg); overflow: visible; }
+
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1);
+  transform-origin: 50% 50%;
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.ring-num {
+  font-family: var(--f-code, 'Orbitron', monospace);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--t-primary, #F0F0F0);
+  line-height: 1;
+  animation: countUp 0.4s ease;
+}
+
+.ring-sub {
+  font-size: 8px;
+  color: var(--t-muted, #5A5A5A);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+@keyframes countUp {
+  from { opacity:0; transform:scale(0.75); }
+  to   { opacity:1; transform:scale(1); }
+}
+
+.diff-grid { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+
+.diff-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.diff-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.diff-row.easy   .diff-dot { background:#00E676; box-shadow:0 0 5px #00E676; }
+.diff-row.medium .diff-dot { background:#00B4D8; box-shadow:0 0 5px #00B4D8; }
+.diff-row.hard   .diff-dot { background:#FF5722; box-shadow:0 0 5px #FF5722; }
+
+.diff-lbl { color: var(--t-secondary); flex: 1; font-size: 11px; }
+
+.diff-val {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--t-primary);
+}
+
+/* ── Metrics ── */
+.card-metrics { display: flex; gap: 8px; }
+
+.metric-box {
+  flex: 1;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.metric-val {
+  display: block;
+  font-family: var(--f-code, 'Orbitron');
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t-primary);
+  margin-bottom: 2px;
+  line-height: 1;
+}
+
+.metric-val .fi { font-size: 12px; }
+
+.fi-fire { color: #FF7043; filter: drop-shadow(0 0 4px rgba(255,112,67,0.5)); }
+
+.metric-lbl {
+  font-size: 8px;
+  color: var(--t-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* ── Bio ── */
+.card-bio {
+  font-size: 10.5px;
+  color: var(--t-secondary);
+  line-height: 1.5;
+  border-top: 1px dashed rgba(47,141,70,0.12);
+  padding-top: 10px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-clamp: 2;
+}
+
+/* ── Skill Tags ── */
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.tag-chip {
+  font-size: 9px;
+  font-family: var(--f-mono);
+  background: rgba(var(--card-glow-rgb, 47,141,70), 0.1);
+  border: 1px solid rgba(var(--card-glow-rgb, 47,141,70), 0.2);
+  color: var(--theme-glow);
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.4px;
+  transition: all var(--t-fast);
+}
+
+/* ── Footer ── */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+.card-footer-brand {
+  font-size: 8px;
+  color: var(--t-muted);
+  font-family: var(--f-code);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-footer-brand i { color: var(--theme-glow); }
+
+.card-footer-date {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  color: var(--t-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── QR Code ── */
+.card-qr {
+  display: none;
+  align-self: flex-end;
+}
+
+.dev-card.show-qr .card-qr { display: block; }
+
+.card-qr canvas, .card-qr img {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 3px;
+  filter: invert(1) hue-rotate(100deg) saturate(0.5) brightness(0.7);
+}
+
+/* ── Compact Layout ── */
+.dev-card.layout-compact .card-stats { flex-direction: column; gap: 8px; }
+.dev-card.layout-compact .ring-wrap  { width: 80px; height: 80px; }
+
+/* ── Centered Avatar Layout ── */
+.dev-card.layout-center .card-profile { flex-direction: column; text-align: center; }
+.dev-card.layout-center .card-handle  { justify-content: center; }
+
+/* ── Card Hover Shadow Lift ── */
+.card-scene:hover .dev-card {
+  box-shadow:
+    0 0 calc(var(--glow-int, 0.55) * 80px) rgba(var(--card-glow-rgb, 47,141,70), 0.35),
+    0 32px 64px rgba(0,0,0,0.7);
+}

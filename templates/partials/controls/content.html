@@ -1,0 +1,90 @@
+<!-- Step 4: Content & Toggles -->
+<div class="accordion-item">
+  <button class="accordion-trigger" data-target="acc-content" aria-expanded="false">
+    <span class="accordion-step">4</span>
+    <span class="accordion-title">Card Content</span>
+    <i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="accordion-body" id="acc-content">
+
+    <!-- Custom Headline -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="custom-headline">Override Headline</label>
+      <input type="text" id="custom-headline" class="ctrl-input"
+        placeholder="Leave blank to use GfG headline"
+        aria-label="Custom card headline override">
+    </div>
+
+    <!-- Custom Bio -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="custom-bio">Override Bio</label>
+      <textarea id="custom-bio" class="ctrl-textarea" rows="2"
+        placeholder="Leave blank to use GfG bio"
+        aria-label="Custom card bio override"></textarea>
+    </div>
+
+    <!-- Skill Tags -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="custom-tags">
+        Skill Tags <span style="font-weight:400; color:var(--t-muted);">(comma-separated)</span>
+      </label>
+      <input type="text" id="custom-tags" class="ctrl-input"
+        placeholder="Python, React, DSA, ML..."
+        aria-label="Skill tags, comma separated">
+    </div>
+
+    <!-- Section Toggles -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Show / Hide Sections</span>
+
+      <label class="toggle-row" for="toggle-bio">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-bio" checked aria-label="Show bio on card">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">Bio</span>
+      </label>
+
+      <label class="toggle-row" for="toggle-ring">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-ring" checked aria-label="Show skill ring on card">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">Skill Ring</span>
+      </label>
+
+      <label class="toggle-row" for="toggle-tags">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-tags" checked aria-label="Show skill tags on card">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">Skill Tags</span>
+      </label>
+
+      <label class="toggle-row" for="toggle-ribbon">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-ribbon" checked aria-label="Show corner ribbon on card">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">Corner Ribbon</span>
+      </label>
+
+      <label class="toggle-row" for="toggle-qr">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-qr" aria-label="Show QR code on card">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">QR Code</span>
+      </label>
+
+      <label class="toggle-row" for="toggle-tilt">
+        <div class="toggle-sw">
+          <input type="checkbox" id="toggle-tilt" checked aria-label="Enable 3D tilt on card hover">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </div>
+        <span class="toggle-lbl">3D Tilt Effect</span>
+      </label>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<!-- Step 5: AI Card Fill -->
+<div class="accordion-item">
+  <button class="accordion-trigger" data-target="acc-ai" aria-expanded="false">
+    <span class="accordion-step">5</span>
+    <span class="accordion-title">AI Card Fill</span>
+    <i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="accordion-body" id="acc-ai">
+
+    <p style="font-size:11.5px; color:var(--t-muted); margin-bottom:10px; line-height:1.5;">
+      Our built-in AI analyses your GfG stats and generates a tailored card. Generate a profile first, then click below.
+    </p>
+
+    <!-- Role selector -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="ai-role">Developer Role</label>
+      <select id="ai-role" class="ctrl-select" aria-label="Select developer role for AI">
+        <option value="">Auto-detect from stats</option>
+        <option value="competitive_programmer">Competitive Programmer</option>
+        <option value="data_scientist">Data Scientist / ML Engineer</option>
+        <option value="full_stack_dev">Full Stack Developer</option>
+        <option value="backend_engineer">Backend / Systems Engineer</option>
+        <option value="consistent_coder">Consistent Daily Coder</option>
+        <option value="aspiring_dev">Aspiring Developer / Student</option>
+      </select>
+    </div>
+
+    <!-- Optional keywords -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="ai-prompt">Keywords / Context <span style="font-weight:400; color:var(--t-muted);">(optional)</span></label>
+      <input type="text" id="ai-prompt" class="ctrl-input"
+        placeholder="e.g. machine learning, web dev..."
+        aria-label="Optional keywords to guide AI generation">
+    </div>
+
+    <!-- AI Button -->
+    <button class="btn btn-primary" id="ai-fill-btn" style="width:100%;" aria-label="Generate AI suggestions">
+      <i class="fa-solid fa-brain" aria-hidden="true"></i>
+      AI Fill Card
+    </button>
+
+    <!-- AI Result -->
+    <div class="ai-result-box" id="ai-result" aria-live="polite" aria-label="AI generated suggestions">
+      <div class="ai-persona-badge" id="ai-persona">
+        <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+        <span id="ai-persona-text">–</span>
+      </div>
+      <p class="ai-reasoning" id="ai-reasoning">–</p>
+      <div class="ai-suggestion-row">
+        <span class="ai-suggestion-key">Title</span>
+        <span class="ai-suggestion-val" id="ai-headline-preview">–</span>
+      </div>
+      <div class="ai-suggestion-row">
+        <span class="ai-suggestion-key">Bio</span>
+        <span class="ai-suggestion-val" id="ai-bio-preview">–</span>
+      </div>
+      <div class="ai-suggestion-row">
+        <span class="ai-suggestion-key">Tags</span>
+        <span class="ai-suggestion-val" id="ai-tags-preview">–</span>
+      </div>
+      <div class="ai-suggestion-row">
+        <span class="ai-suggestion-key">Theme</span>
+        <span class="ai-suggestion-val" id="ai-theme-preview">–</span>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:6px;">
+        <button class="btn btn-primary btn-sm" id="ai-apply-btn" style="flex:1;" aria-label="Apply AI suggestions to card">
+          <i class="fa-solid fa-check" aria-hidden="true"></i> Apply
+        </button>
+        <button class="btn btn-ghost btn-sm" id="ai-retry-btn" title="Try another variation" aria-label="Retry for different variation">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

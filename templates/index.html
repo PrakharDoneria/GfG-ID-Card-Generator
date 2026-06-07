@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block body %}
+{% include "partials/navbar.html" %}
+
+<div class="app-shell">
+  <!-- Left Sidebar -->
+  {% include "partials/sidebar.html" %}
+
+  <!-- Main Preview Area -->
+  {% include "partials/preview.html" %}
+</div>
+
+{% include "partials/footer.html" %}
+{% endblock %}

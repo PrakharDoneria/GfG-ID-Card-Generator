@@ -1,0 +1,24 @@
+/* ============================================================
+   FONTS.CSS — @font-face for user-uploaded fonts
+   DevCard Pro v3
+   Injected dynamically by fonts.js for uploaded fonts.
+   ============================================================ */
+
+/*
+  NOTE: This file is intentionally minimal.
+  Google Fonts are imported via base.css @import.
+  User-uploaded fonts are injected via JavaScript using:
+    document.head.appendChild(<style> @font-face { ... } </style>)
+
+  Available Google Font families (loaded in base.css):
+  ─────────────────────────────────────────────────────
+  Sans-serif:   Nunito, Inter, Poppins, Outfit, DM Sans
+  Monospace:    JetBrains Mono, Fira Code, Roboto Mono
+  Display:      Space Grotesk, Orbitron
+  Serif:        Playfair Display, Lora
+*/
+
+/* Ensure user-uploaded fonts always load with display swap */
+[data-user-font] {
+  font-display: swap;
+}

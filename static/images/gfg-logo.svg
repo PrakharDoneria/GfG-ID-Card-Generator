@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none">
+  <!-- Left G -->
+  <path d="M14 8 C6 8 2 14 2 20 C2 26 6 32 14 32 L20 32 L20 24 L14 24 C12 24 10 22.5 10 20 C10 17.5 12 16 14 16 L22 16 L22 10 C19 8.5 16.5 8 14 8Z" fill="#2F8D46"/>
+  <!-- Right G (mirrored) -->
+  <path d="M36 8 C44 8 48 14 48 20 C48 26 44 32 36 32 L30 32 L30 24 L36 24 C38 24 40 22.5 40 20 C40 17.5 38 16 36 16 L28 16 L28 10 C31 8.5 33.5 8 36 8Z" fill="#2F8D46"/>
+  <!-- "eeksfor" text -->
+  <text x="56" y="27" font-family="'Nunito', 'Inter', sans-serif" font-size="15" font-weight="700" fill="#EFEFEF" letter-spacing="-0.3">eeksfor</text>
+  <!-- "eeks" text -->
+  <text x="116" y="27" font-family="'Nunito', 'Inter', sans-serif" font-size="15" font-weight="700" fill="#EFEFEF" letter-spacing="-0.3">eeks</text>
+</svg>

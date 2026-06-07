@@ -1,0 +1,129 @@
+<!-- The card partial — embedded inside preview.html -->
+<div class="dev-card theme-gfg" id="dev-card"
+     role="img"
+     aria-label="Developer ID card preview"
+     style="--glow-int:0.55; --glass-op:0.05;">
+
+  <!-- Shine overlay (follows mouse for holographic effect) -->
+  <div class="card-shine" aria-hidden="true"></div>
+
+  <!-- Corner Ribbon -->
+  <div class="card-ribbon" id="card-ribbon" aria-hidden="true">
+    <span id="ribbon-label">VERIFIED</span>
+  </div>
+
+  <!-- Badge Row -->
+  <div class="card-badge-row">
+    <div class="card-gfg-mark" aria-label="GeeksforGeeks Developer">
+      <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>
+      GFG DEVELOPER
+    </div>
+    <div class="card-uid" id="card-uid" aria-label="Card ID">#DEV-0000</div>
+  </div>
+
+  <!-- Profile -->
+  <div class="card-profile">
+    <div class="card-avatar-wrap">
+      <div class="card-avatar-border" aria-hidden="true"></div>
+      <div class="card-avatar-bg" aria-hidden="true"></div>
+      <img id="card-avatar"
+           class="card-avatar"
+           src="/static/images/default-avatar.svg"
+           alt="Developer profile photo"
+           crossorigin="anonymous"
+           loading="lazy">
+    </div>
+    <div class="card-info">
+      <div class="card-name" id="card-name">Your Name</div>
+      <div class="card-title" id="card-headline">GfG Developer</div>
+      <div class="card-handle" id="card-handle">
+        <i class="fa-solid fa-at" aria-hidden="true"></i>
+        <span>handle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats: Ring + Difficulty Grid -->
+  <div class="card-stats" aria-label="Coding statistics">
+    <div class="ring-wrap" id="ring-wrap">
+      <svg class="progress-ring" width="100" height="100" viewBox="0 0 100 100"
+           role="img" aria-label="Problem difficulty competency ring">
+        <!-- Background circles -->
+        <circle stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="transparent" r="44" cx="50" cy="50"/>
+        <circle stroke="rgba(255,255,255,0.03)" stroke-width="5" fill="transparent" r="36" cx="50" cy="50"/>
+        <circle stroke="rgba(255,255,255,0.03)" stroke-width="5" fill="transparent" r="28" cx="50" cy="50"/>
+        <!-- Easy ring (r=44) -->
+        <circle class="progress-ring__circle easy-ring"
+                stroke="#00E676" stroke-width="6"
+                stroke-dasharray="276.46 276.46" stroke-dashoffset="276.46"
+                stroke-linecap="round" fill="transparent" r="44" cx="50" cy="50"/>
+        <!-- Medium ring (r=36) -->
+        <circle class="progress-ring__circle med-ring"
+                stroke="#00B4D8" stroke-width="5"
+                stroke-dasharray="226.19 226.19" stroke-dashoffset="226.19"
+                stroke-linecap="round" fill="transparent" r="36" cx="50" cy="50"/>
+        <!-- Hard ring (r=28) -->
+        <circle class="progress-ring__circle hard-ring"
+                stroke="#FF5722" stroke-width="5"
+                stroke-dasharray="175.93 175.93" stroke-dashoffset="175.93"
+                stroke-linecap="round" fill="transparent" r="28" cx="50" cy="50"/>
+      </svg>
+      <div class="ring-label">
+        <span class="ring-num" id="card-total">0</span>
+        <span class="ring-sub">Solved</span>
+      </div>
+    </div>
+
+    <div class="diff-grid" aria-label="Problems by difficulty">
+      <div class="diff-row easy">
+        <div class="diff-dot" aria-hidden="true"></div>
+        <span class="diff-lbl">Easy</span>
+        <span class="diff-val" id="card-easy">0</span>
+      </div>
+      <div class="diff-row medium">
+        <div class="diff-dot" aria-hidden="true"></div>
+        <span class="diff-lbl">Medium</span>
+        <span class="diff-val" id="card-medium">0</span>
+      </div>
+      <div class="diff-row hard">
+        <div class="diff-dot" aria-hidden="true"></div>
+        <span class="diff-lbl">Hard</span>
+        <span class="diff-val" id="card-hard">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics Row -->
+  <div class="card-metrics" aria-label="Activity metrics">
+    <div class="metric-box">
+      <span class="metric-val" id="card-subs">0</span>
+      <span class="metric-lbl">Submissions</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-val" id="card-streak">
+        <i class="fa-solid fa-fire fi-fire" aria-hidden="true"></i> 0
+      </span>
+      <span class="metric-lbl">Day Streak</span>
+    </div>
+  </div>
+
+  <!-- Bio (toggleable) -->
+  <p id="card-bio" class="card-bio">
+    Enter your GfG handle to load your developer profile.
+  </p>
+
+  <!-- Skill Tags (hidden until populated) -->
+  <div id="card-tags-wrap" class="card-tags" aria-label="Skill tags" aria-live="polite"></div>
+
+  <!-- Card Footer -->
+  <footer class="card-footer">
+    <div class="card-footer-brand">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      VERIFIED DEV
+    </div>
+    <!-- QR code (shown when toggled) -->
+    <div class="card-qr" id="card-qr" aria-label="GfG profile QR code"></div>
+    <div class="card-footer-date" id="card-date" aria-label="Issue date">JUN 2026</div>
+  </footer>
+
+</div>

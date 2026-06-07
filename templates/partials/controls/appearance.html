@@ -1,0 +1,106 @@
+<!-- Step 3: Appearance -->
+<div class="accordion-item">
+  <button class="accordion-trigger" data-target="acc-appear" aria-expanded="false">
+    <span class="accordion-step">3</span>
+    <span class="accordion-title">Appearance</span>
+    <i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="accordion-body" id="acc-appear">
+
+    <!-- Glow Intensity -->
+    <div class="ctrl-group">
+      <div class="slider-row">
+        <span class="ctrl-label" style="margin-bottom:0;">Glow Intensity</span>
+        <span class="slider-num" id="glow-val">55%</span>
+      </div>
+      <input type="range" id="slider-glow" class="ctrl-range" min="0" max="100" value="55"
+        aria-label="Glow intensity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+    </div>
+
+    <!-- Glass Depth -->
+    <div class="ctrl-group">
+      <div class="slider-row">
+        <span class="ctrl-label" style="margin-bottom:0;">Glass Depth</span>
+        <span class="slider-num" id="glass-val">5%</span>
+      </div>
+      <input type="range" id="slider-glass" class="ctrl-range" min="0" max="60" value="5"
+        aria-label="Glass depth" aria-valuemin="0" aria-valuemax="60" aria-valuenow="5">
+    </div>
+
+    <!-- Corner Radius -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Corner Radius</span>
+      <div class="seg-group" role="radiogroup" aria-label="Card corner radius">
+        <button class="seg-btn" data-radius="6px">Sharp</button>
+        <button class="seg-btn" data-radius="14px">Soft</button>
+        <button class="seg-btn active" data-radius="20px">Round</button>
+        <button class="seg-btn" data-radius="36px">Pill</button>
+      </div>
+    </div>
+
+    <!-- Card Font -->
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="font-picker">Card Typography</label>
+      <select id="font-picker" class="ctrl-select" aria-label="Card font family">
+        <optgroup label="── Sans-serif ──">
+          <option value="'Nunito', sans-serif" selected>Nunito (GfG Style)</option>
+          <option value="'Inter', sans-serif">Inter</option>
+          <option value="'Poppins', sans-serif">Poppins</option>
+          <option value="'Outfit', sans-serif">Outfit</option>
+          <option value="'DM Sans', sans-serif">DM Sans</option>
+        </optgroup>
+        <optgroup label="── Display ──">
+          <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+          <option value="'Orbitron', monospace">Orbitron (Futuristic)</option>
+        </optgroup>
+        <optgroup label="── Monospace ──">
+          <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+          <option value="'Fira Code', monospace">Fira Code</option>
+          <option value="'Roboto Mono', monospace">Roboto Mono</option>
+        </optgroup>
+        <optgroup label="── Serif ──">
+          <option value="'Playfair Display', serif">Playfair Display</option>
+          <option value="'Lora', serif">Lora</option>
+        </optgroup>
+        <optgroup label="── Uploaded ──" id="font-picker-uploaded">
+          <!-- Dynamically populated by fonts.js -->
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Upload Custom Font -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Upload Custom Font</span>
+      <div class="font-drop-zone" id="font-drop-zone" role="button"
+        tabindex="0" aria-label="Drop or click to upload TTF, OTF, WOFF font">
+        <i class="fa-solid fa-font" aria-hidden="true"></i>
+        Drop TTF / OTF / WOFF here<br>
+        <span style="font-size:10px; opacity:0.6;">or click to browse</span>
+      </div>
+      <input type="file" id="font-file-input" accept=".ttf,.otf,.woff,.woff2"
+        style="display:none;" aria-hidden="true">
+      <div id="uploaded-fonts-list" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:3px;" aria-label="Uploaded fonts" aria-live="polite"></div>
+    </div>
+
+    <!-- Avatar Shape -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Avatar Shape</span>
+      <div class="seg-group" role="radiogroup" aria-label="Avatar shape">
+        <button class="seg-btn active" data-shape="circle">● Circle</button>
+        <button class="seg-btn" data-shape="round">⬛ Rounded</button>
+        <button class="seg-btn" data-shape="sq">▪ Square</button>
+      </div>
+    </div>
+
+    <!-- Card Layout -->
+    <div class="ctrl-group">
+      <span class="ctrl-label">Card Layout</span>
+      <div class="seg-group" role="radiogroup" aria-label="Card layout">
+        <button class="seg-btn active" data-layout="default">⬡ Default</button>
+        <button class="seg-btn" data-layout="compact">⬡ Compact</button>
+        <button class="seg-btn" data-layout="center">⬡ Center</button>
+      </div>
+    </div>
+
+  </div>
+</div>
